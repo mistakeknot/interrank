@@ -178,6 +178,7 @@ async function main() {
 
   const server = new McpServer({
     name: "interrank",
+    title: "Alephrank",
     version: "0.3.6",
   });
 

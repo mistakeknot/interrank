@@ -1,6 +1,18 @@
-# interrank
+# Alephrank
 
 Snapshot-backed MCP server for querying AgMoDB models and benchmark metadata without direct Neon reads.
+
+## Upgrading from Interrank
+
+Existing installs need no configuration changes. Alephrank is the display name.
+The package, plugin, MCP server ID and tool namespace remain `interrank`.
+Use one launcher per client. Registering both creates a duplicate tool set.
+
+For a new manual setup, run `bash scripts/launch-alephrank.sh` or
+`pnpm --silent alephrank`. The original `scripts/launch-interrank.sh` and
+`pnpm mcp` commands still work. Both launchers accept the same snapshot
+arguments and return the same decision packets. Hosts that show only IDs
+will continue to display `interrank`.
 
 ## What It Does
 

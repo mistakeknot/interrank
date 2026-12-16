@@ -1,7 +1,7 @@
 {
   "name": "interrank",
   "version": "0.3.6",
-  "description": "Snapshot-backed model/benchmark ranking MCP server for AgMoDB",
+  "description": "Alephrank compares models and benchmarks using AgMoDB snapshots.",
   "author": {
     "name": "mistakeknot"
   },

@@ -1,11 +1,12 @@
 {
   "name": "interrank",
   "version": "0.3.6",
-  "description": "Snapshot-backed ranking MCP server for AgMoDB model and benchmark data",
+  "description": "Alephrank compares models and benchmarks using AgMoDB snapshots.",
   "type": "module",
   "private": false,
   "main": "src/index.ts",
   "scripts": {
+    "alephrank": "tsx src/index.ts",
     "mcp": "tsx src/index.ts",
     "build": "tsc --noEmit",
     "test": "vitest run"
