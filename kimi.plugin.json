@@ -1,7 +1,7 @@
 {
   "name": "interrank",
   "version": "0.3.6",
-  "description": "Snapshot-backed model/benchmark ranking MCP server for AgMoDB",
+  "description": "Alephrank compares models and benchmarks using AgMoDB snapshots.",
   "license": "MIT",
   "keywords": [
     "mcp",
@@ -12,8 +12,8 @@
   ],
   "author": "mistakeknot",
   "interface": {
-    "displayName": "interrank",
-    "shortDescription": "Snapshot-backed model/benchmark ranking MCP server for AgMoDB"
+    "displayName": "Alephrank",
+    "shortDescription": "Compare models and benchmarks using AgMoDB snapshots."
   },
   "mcpServers": {
     "interrank": {

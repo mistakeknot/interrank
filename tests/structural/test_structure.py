@@ -24,6 +24,6 @@ class TestStructure(StructuralTests):
             assert False, "Expected scripts/ directory"
             return
         scripts = list(scripts_dir.glob("*.sh"))
-        assert len(scripts) == 2, (
-            f"Expected 2 scripts, found {len(scripts)}: {[s.name for s in scripts]}"
-        )
+        assert {s.name for s in scripts} == {
+            "bump-version.sh", "launch-interrank.sh", "launch-alephrank.sh",
+        }

@@ -20,4 +20,4 @@ if [ -z "${AGMODB_GITHUB_TOKEN:-}" ] && [ -z "${GITHUB_TOKEN:-}" ] && command -v
   export AGMODB_GITHUB_TOKEN
 fi
 
-exec pnpm --dir "$PLUGIN_ROOT" mcp "$@"
+exec pnpm --silent --dir "$PLUGIN_ROOT" mcp "$@"
