@@ -1,6 +1,6 @@
 {
   "name": "interrank",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Alephrank compares models and benchmarks using AgMoDB snapshots.",
   "author": {
     "name": "mistakeknot"

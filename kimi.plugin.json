@@ -1,6 +1,6 @@
 {
   "name": "interrank",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Alephrank compares models and benchmarks using AgMoDB snapshots.",
   "license": "MIT",
   "keywords": [
@@ -12,8 +12,8 @@
   ],
   "author": "mistakeknot",
   "interface": {
-    "displayName": "Alephrank",
-    "shortDescription": "Compare models and benchmarks using AgMoDB snapshots."
+    "displayName": "interrank",
+    "shortDescription": "Alephrank compares models and benchmarks using AgMoDB snapshots."
   },
   "mcpServers": {
     "interrank": {
