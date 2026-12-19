@@ -19,10 +19,15 @@ pnpm mcp
 
 ### Optional Runtime Flags
 
+- `--profile core|full` (default `core`: 4 tools — `recommend_model`, `resolve_routing_name`, `compare_models`, `domain_leaderboard`; `full`: all 15 tools; overrides `INTERRANK_MCP_PROFILE`)
 - `--snapshot-path /path/to/agmodb-snapshot.json.gz`
 - `--snapshot-url https://.../agmodb-snapshot.json.gz`
 - `--snapshot-repo mistakeknot/agmodb --snapshot-tag data-snapshot-latest --snapshot-asset agmodb-snapshot.json.gz`
 - `--refresh-ms 300000`
+
+### Profile Env Var
+
+- `INTERRANK_MCP_PROFILE` — exact case-sensitive `core` (default) or `full`; invalid values fail closed unless overridden by `--profile`.
 
 ### Snapshot Auth
 
