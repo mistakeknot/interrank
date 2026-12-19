@@ -18,5 +18,6 @@ pnpm mcp
 ## Rules
 
 - Keep tool output JSON-only on stdout; write logs to stderr.
+- Keep the default MCP surface on the 4-tool `core` profile (`recommend_model`, `resolve_routing_name`, `compare_models`, `domain_leaderboard`); expose all 15 tools only via explicit `--profile full` / `INTERRANK_MCP_PROFILE=full` (strict fail-closed validation).
 - Preserve snapshot compatibility with AgMoDB release assets.
 - Treat unknown metric/benchmark keys as explicit tool errors.

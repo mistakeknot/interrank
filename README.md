@@ -22,20 +22,32 @@ will continue to display `interrank`.
 
 ## MCP Tools
 
+By default, the MCP server runs in the **`core` profile (4 tools)** to keep
+Claude-facing tool-schema overhead small. Pass `--profile full` (or
+`--profile=full`) or set `INTERRANK_MCP_PROFILE=full` to expose all 15 tools
+over MCP. Profile matching is strict and case-sensitive (`core` or `full`
+only; invalid values fail closed). All 15 tool handlers remain directly
+importable and callable via `createToolHandlers` in `src/index.ts`.
+
+### Default Core Profile (`--profile core`, 4 tools)
+
+- `recommend_model` — return an `agmodb.decision-packet.v1` as validated
+  `structuredContent`, with a concise JSON text summary for older clients.
+- `resolve_routing_name` — resolve a routing alias or variant to an AgMoDB family/route.
+- `compare_models` — compare 2–10 models across a benchmark matrix and composites.
+- `domain_leaderboard` — rank models by an AgMoBench domain (`overall`, `reasoning`, `coding`, `math`, `agentic`, `robustness`).
+
+### Opt-In Full Profile (`--profile full` / `INTERRANK_MCP_PROFILE=full`, +11 tools)
+
 - `snapshot_info` — show snapshot lineage, schema/policy versions, and source.
 - `refresh_snapshot` — force a source refresh.
 - `list_models` — search and sort the model catalog.
 - `get_model` — return one model with all metrics and prediction flags.
 - `list_benchmarks` — search complete benchmark descriptions and caveats.
 - `recommend_benchmarks` — map a natural-language task to relevant evals.
-- `recommend_model` — return an `agmodb.decision-packet.v1` as validated
-  `structuredContent`, with a concise JSON text summary for older clients.
 - `leaderboard` — rank by any metric.
 - `benchmark_leaderboard` — rank by benchmark key or slug.
-- `compare_models` — compare models across a benchmark matrix.
-- `domain_leaderboard` — rank an AgMoBench domain.
 - `cost_leaderboard` — rank benchmark performance per dollar.
-- `resolve_routing_name` — resolve a routing alias to an AgMoDB family/variant.
 - `routing_compare` — compare routing families.
 - `list_model_families` — enumerate routing-level families.
 
@@ -82,6 +94,8 @@ pnpm mcp
 Optional args:
 
 ```bash
+pnpm mcp --profile core   # default: 4 core tools
+pnpm mcp --profile full   # opt-in: all 15 tools (also works with `pnpm alephrank` and launcher scripts)
 pnpm mcp --snapshot-url https://.../agmodb-snapshot.json.gz
 pnpm mcp --snapshot-path /absolute/path/agmodb-snapshot.json.gz
 pnpm mcp --snapshot-repo mistakeknot/agmodb --snapshot-tag data-snapshot-latest --snapshot-asset agmodb-snapshot.json.gz
@@ -105,6 +119,7 @@ access to the repository.
 
 Override with env vars:
 
+- `INTERRANK_MCP_PROFILE` (`core` default = 4 tools, `full` = all 15 tools; strict case-sensitive match, CLI `--profile` takes precedence)
 - `AGMODB_SNAPSHOT_PATH`
 - `AGMODB_SNAPSHOT_URL`
 - `AGMODB_SNAPSHOT_REPOSITORY`
